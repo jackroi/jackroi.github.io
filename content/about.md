@@ -5,7 +5,7 @@ title = 'About'
 
 Hi, I'm Giacomo, a computer scientist based near Venice, Italy. I'm into AI, building things, and running.
 
-I studied Computer Science at Ca' Foscari University of Venice, where I earned both my BSc and my MSc cum laude, then stayed on as a research fellow in the Computer Vision and Machine Learning Lab, working on human trajectory forecasting (first-author paper at IJCNN 2025) and generative models for graphs. In 2026 I was a visiting researcher at Zhejiang Normal University in China, working on AI for reassembling fragmented frescoes.
+I studied Computer Science at Ca' Foscari University of Venice, where I earned both my BSc and my MSc cum laude, then stayed on as a research fellow in the Computer Vision and Machine Learning Lab, working on human trajectory forecasting ([first-author paper at IJCNN 2025](/projects/ecam/)) and generative models for graphs. In 2026 I was a visiting researcher at Zhejiang Normal University in China, working on AI for reassembling fragmented frescoes.
 
 These days I'm moving toward more hands-on work: designing and building AI-powered tools, software and automations, from LLM-based agents to full-stack applications. I'm also an enthusiastic tokenmaxxer, always experimenting with how to get the most out of AI coding agents. I'm exploring independent work, and I haven't closed the door on research either.
 

@@ -6,3 +6,93 @@
   width: 120px;
   height: 120px;
 }
+
+// Projects section (layouts/projects/).
+.project-item {
+  padding: 1rem 0;
+
+  &:not(:first-of-type) {
+    border-top: 1px solid $light;
+  }
+
+  .project-item-title {
+    margin: 0;
+    font-size: 1.25em;
+
+    a {
+      color: $black;
+    }
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+  }
+
+  .project-item-subtitle {
+    font-style: italic;
+  }
+
+  .project-item-meta {
+    color: $gray;
+    font-size: $small-font-size;
+  }
+}
+
+.project-subtitle {
+  margin: -10px 0 15px;
+  font-size: 1.15em;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.project-meta p {
+  margin: 0 0 0.25rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding: 0.15rem 0.9rem;
+    border: 1px solid $smoke;
+    border-radius: 999px;
+    font-size: $small-font-size;
+  }
+}
+
+@mixin projects-dark-mode {
+  .project-item {
+    &:not(:first-of-type) {
+      border-color: $dark-light;
+    }
+
+    .project-item-title a {
+      color: $dark-white;
+    }
+
+    .project-item-meta {
+      color: $dark-gray;
+    }
+  }
+
+  .project-links a {
+    border-color: $dark-smoke;
+  }
+}
+
+// Same switching as the theme's _dark.scss.
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    @include projects-dark-mode();
+  }
+}
+
+html.dark {
+  @include projects-dark-mode();
+}

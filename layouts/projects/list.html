@@ -1,0 +1,24 @@
+{{- define "main" -}}
+{{/* Projects section index. Unlike the theme's list page (posts grouped by
+     year), each entry shows a one-line description and the venue, since a
+     project's date matters less than what it is. Styles in
+     assets/sass/_custom.scss. */}}
+<div class="wrapper list-page">
+    <header class="header">
+        <h1 class="header-title center">{{ .Title }}</h1>
+    </header>
+    <main class="page-content" aria-label="Content">
+        {{ .Content }}
+        {{ range .Pages }}
+        <article class="project-item">
+            <h2 class="project-item-title">
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h2>
+            {{ with .Params.subtitle }}<p class="project-item-subtitle">{{ . }}</p>{{ end }}
+            {{ with .Description }}<p class="project-item-description">{{ . }}</p>{{ end }}
+            {{ with .Params.venue }}<p class="project-item-meta">{{ . }}</p>{{ end }}
+        </article>
+        {{ end }}
+    </main>
+</div>
+{{- end -}}

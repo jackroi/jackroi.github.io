@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{/* Project page: the theme's single.html with a header showing the
+     subtitle, authors (the site author in bold), venue and links (paper,
+     code, ...) from front matter, in place of the post date. */}}
+<div class="wrapper post">
+    <main class="page-content" aria-label="Content">
+        <article>
+            <header class="header">
+                <h1 class="header-title">{{ .Title }}</h1>
+                {{ with .Params.subtitle }}<p class="project-subtitle">{{ . }}</p>{{ end }}
+                <div class="post-meta project-meta">
+                    {{ with .Params.authors }}
+                    <p class="project-authors">
+                        {{- range $i, $author := . -}}
+                        {{- if $i }}, {{ end -}}
+                        {{- if eq $author site.Params.author.name -}}
+                        <strong>{{ $author }}</strong>
+                        {{- else -}}
+                        {{ $author }}
+                        {{- end -}}
+                        {{- end -}}
+                    </p>
+                    {{ end }}
+                    {{ with .Params.venue }}<p class="project-venue">{{ . }}</p>{{ end }}
+                </div>
+                {{ with .Params.links }}
+                <ul class="project-links">
+                    {{ range . }}
+                    <li><a href="{{ .url }}">{{ .name }}</a></li>
+                    {{ end }}
+                </ul>
+                {{ end }}
+            </header>
+            {{ partial "toc.html" .}}
+            <div class="page-content">
+                {{ .Content }}
+            </div>
+        </article>
+        {{- partial "comments.html" . -}}
+    </main>
+</div>
+{{ end }}

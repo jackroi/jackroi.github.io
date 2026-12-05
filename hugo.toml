@@ -22,6 +22,11 @@ enableEmoji = true
     url = "/posts/"
     weight = 20
   [[menu.main]]
+    pageRef = "projects"
+    name = "projects"
+    url = "/projects/"
+    weight = 25
+  [[menu.main]]
     pageRef = "about"
     name = "about"
     url = "/about"
@@ -58,6 +63,9 @@ enableEmoji = true
 
 [params]
   goToTop = true
+  # Only posts appear under "Recent posts" on the home page. Without this,
+  # Hugo picks the section with the most pages, which could become projects.
+  mainSections = ["posts"]
 
 [params.author]
   avatar = "avatar.jpg" # in assets/; the theme crops it to a square on the home page
