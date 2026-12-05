@@ -1,0 +1,8 @@
+// Site-specific style overrides, imported last by the theme's main.scss.
+
+// Larger home page avatar (theme default: 70px). Keep in sync with the
+// image sizes generated in layouts/_partials/bio.html.
+.author .author-avatar {
+  width: 120px;
+  height: 120px;
+}
