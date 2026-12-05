@@ -33,14 +33,14 @@ The object sits on a yellow cup in the middle of the turntable, in front of a bl
 5. **Space carving.** The volume above the cup is filled with a grid of 128 × 128 × 77 voxels, 1.17 mm each. In every frame, each voxel is projected into the image with the camera pose, and if it falls on the background it is removed. What survives all the frames is the *visual hull* of the object.
 6. **Voxel coloring.** Each surface voxel takes the average color of the pixels it projects onto, using only the frames where it is visible (found with a z-buffer) and favoring the ones that see it head-on.
 
-The same camera poses also drive an **augmented reality** mode, which draws a virtual cube around the object, hidden where it passes behind it.
+The same camera poses also drive an **augmented reality** mode, which draws virtual objects into the video: a cube around the object, hidden where it passes behind it, a copy of the marker floating above it, the axes of the marker, and the marks re-projected onto the turntable.
 
 <figure>
 <div class="project-media-row">
 <video src="carving.mp4" poster="carving-poster.jpg" autoplay muted loop playsinline aria-label="Space carving: the outline of the toucan is tracked frame by frame, while the voxel count in the corner keeps decreasing."></video>
 <video src="ar.mp4" poster="ar-poster.jpg" autoplay muted loop playsinline aria-label="Augmented reality: a red virtual cube surrounds the toucan and stays aligned with it as the turntable rotates."></video>
 </div>
-<figcaption>Space carving (left): the silhouette, the carved volume and the number of voxels left. Augmented reality (right): a virtual cube anchored to the marker. Both at 2× speed.</figcaption>
+<figcaption>Space carving (left): the silhouette, the carved volume and the number of voxels left. Augmented reality (right): virtual objects anchored to the marker. Both at 2× speed.</figcaption>
 </figure>
 
 ## Results
@@ -60,9 +60,9 @@ The models are saved as PLY files, which open in MeshLab, Blender or CloudCompar
 
 ## Limitations
 
-Silhouettes can only remove what is visible against the background. Concave regions that never appear on the outline of the object stay filled: the gap between the triceratops' legs, for example, is always seen in front of the cup, so it is never carved. The cup is part of the silhouette too, and leaves a thin yellow base under every model. Fixing both would need photo-consistency carving, which also compares the colors each camera sees.
+Silhouettes can only remove what is visible against the background, so concave regions that never appear on the outline of the object, such as the inside of a bowl, stay filled. The cup is part of the silhouette too, and leaves a thin yellow base under every model.
 
-Some parameters are tuned for these videos: the image region where the marker is searched, the blue range of the background, and the carved volume.
+The model is also only as good as the silhouettes. The gap between the triceratops' legs is not carved because the segmentation marks it as part of the object. Tuning the segmentation fixes it, but it is left as is to show how segmentation errors carry over to the model.
 
 ## Code
 
