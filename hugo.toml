@@ -59,6 +59,10 @@ enableEmoji = true
 [params]
   goToTop = true
 
+[params.author]
+  avatar = "avatar.jpg" # in assets/; the theme crops it to a square on the home page
+  name = "Giacomo Rosin"
+
 # Allow to override `browserconfig.xml` params (configuration for windows embedded browsers)
 [params.browserconfig]
   TileColor = "#2d89ef" # default windows 10 blue tile color
