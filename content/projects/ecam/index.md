@@ -16,6 +16,10 @@ name = 'IEEE Xplore'
 url = 'https://doi.org/10.1109/IJCNN64981.2025.11229361'
 
 [[links]]
+name = 'Poster'
+url = 'poster.pdf'
+
+[[links]]
 name = 'Code'
 url = 'https://github.com/CVML-CFU/ECAM'
 +++
