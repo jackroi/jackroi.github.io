@@ -5,7 +5,7 @@ title = 'ECAM'
 subtitle = 'A Contrastive Learning Approach to Avoid Environmental Collision in Trajectory Forecasting'
 description = 'A plug-in training module that teaches pedestrian trajectory forecasting models to stop predicting paths through obstacles, cutting collisions by 43–53% at no inference cost.'
 authors = ['Giacomo Rosin', 'Muhammad Rameez Ur Rahman', 'Sebastiano Vascon']
-venue = 'IJCNN 2025, Rome'
+context = 'IJCNN 2025, Rome'
 
 [[links]]
 name = 'Paper (arXiv)'

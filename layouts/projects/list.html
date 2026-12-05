@@ -1,7 +1,9 @@
 {{- define "main" -}}
 {{/* Projects section index. Unlike the theme's list page (posts grouped by
-     year), each entry shows a one-line description and the venue, since a
-     project's date matters less than what it is. Styles in
+     year), each entry shows a one-line description and a context line
+     (front matter `context`, e.g. "IJCNN 2025" or "Side project"; the year
+     from `date` when it is missing), since a project's date matters less
+     than what it is. Styles in
      assets/sass/_custom.scss. */}}
 <div class="wrapper list-page">
     <header class="header">
@@ -16,7 +18,7 @@
             </h2>
             {{ with .Params.subtitle }}<p class="project-item-subtitle">{{ . }}</p>{{ end }}
             {{ with .Description }}<p class="project-item-description">{{ . }}</p>{{ end }}
-            {{ with .Params.venue }}<p class="project-item-meta">{{ . }}</p>{{ end }}
+            <p class="project-item-meta">{{ .Params.context | default (.Date.Format "2006") }}</p>
         </article>
         {{ end }}
     </main>

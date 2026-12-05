@@ -1,7 +1,8 @@
 {{ define "main" }}
 {{/* Project page: the theme's single.html with a header showing the
-     subtitle, authors (the site author in bold), venue and links (paper,
-     code, ...) from front matter, in place of the post date. */}}
+     subtitle, authors (the site author in bold), context (e.g. "IJCNN 2025"
+     or "Side project"; the year from `date` when it is missing) and links
+     (paper, code, ...) from front matter, in place of the post date. */}}
 <div class="wrapper post">
     <main class="page-content" aria-label="Content">
         <article>
@@ -21,7 +22,7 @@
                         {{- end -}}
                     </p>
                     {{ end }}
-                    {{ with .Params.venue }}<p class="project-venue">{{ . }}</p>{{ end }}
+                    <p class="project-context">{{ .Params.context | default (.Date.Format "2006") }}</p>
                 </div>
                 {{ with .Params.links }}
                 <ul class="project-links">
