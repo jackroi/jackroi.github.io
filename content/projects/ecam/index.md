@@ -39,13 +39,13 @@ The only requirement is that the underlying model takes the map as input and com
 
 ## Results
 
-We added ECAM to three state-of-the-art models built on different architectures: EigenTrajectory-SGCN (graph convolution), EigenTrajectory-AgentFormer (transformer) and SingularTrajectory (diffusion). We evaluated them on the ETH/UCY benchmark. Collisions are measured with ECFL, the percentage of predicted paths that don't touch an obstacle (higher is better). The best results are in bold.
+We added ECAM to three state-of-the-art models built on different architectures: EigenTrajectory-SGCN (graph convolution), EigenTrajectory-AgentFormer (transformer) and SingularTrajectory (diffusion). We evaluated them on the ETH/UCY benchmark. Collisions are measured with ECFL, the percentage of predicted paths that don't touch an obstacle (higher is better). The better result for each model is in bold.
 
 | Model | ECFL without ECAM | ECFL with ECAM | Fewer collisions |
 | --- | ---: | ---: | ---: |
-| EigenTrajectory-SGCN | 85.91% | 91.97% | 43% |
-| EigenTrajectory-AgentFormer | 87.89% | 93.31% | 45% |
-| SingularTrajectory | 91.56% | **96.06%** | **53%** |
+| EigenTrajectory-SGCN | 85.91% | **91.97%** | 43% |
+| EigenTrajectory-AgentFormer | 87.89% | **93.31%** | 45% |
+| SingularTrajectory | 91.56% | **96.06%** | 53% |
 
 ECAM reduced collisions for every model and every scene. The cost is a small loss in accuracy: the average displacement error grows by about 1–2 cm and the final displacement error by 3–4 cm. In safety-critical settings such as robotics, a slightly less accurate path that doesn't go through a wall is worth more.
 
