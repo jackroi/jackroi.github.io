@@ -8,16 +8,16 @@
         <image width="25em" height="25em" href="{{ $image.RelPermalink }}" />
     </svg>
     {{ else }}
-    {{ $image1x := $image.Fill "120x120 center webp" }}
-    {{ $image2x := $image.Fill "240x240 center webp" }}
-    {{ $image3x := $image.Fill "360x360 center webp" }}
+    {{/* One large file for every screen, so it stays sharp under pinch-zoom
+         (browsers don't switch srcset candidates on pinch-zoom). Displayed at
+         120px by assets/sass/_custom.scss. */}}
+    {{ $avatar := $image.Fill "720x720 center webp" }}
     <img
         class="author-avatar"
-        src="{{ $image1x.RelPermalink }}"
-        srcset="{{ $image2x.RelPermalink }} 2x, {{ $image3x.RelPermalink }} 3x"
+        src="{{ $avatar.RelPermalink }}"
         alt="{{ $avatar_img_alt }}"
-        width="{{ $image1x.Width }}"
-        height="{{ $image1x.Height }}" />
+        width="120"
+        height="120" />
     {{ end }}
     {{ end }}
     <h2 class="author-name">{{ .Site.Params.author.intro }}</h2>
