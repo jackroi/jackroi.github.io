@@ -62,6 +62,8 @@ enableEmoji = true
 [params.author]
   avatar = "avatar.jpg" # in assets/; the theme crops it to a square on the home page
   name = "Giacomo Rosin"
+  intro = "Hi, I'm Giacomo"
+  description = "Computer scientist and runner."
 
 # Allow to override `browserconfig.xml` params (configuration for windows embedded browsers)
 [params.browserconfig]
