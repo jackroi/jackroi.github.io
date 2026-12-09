@@ -10,19 +10,26 @@ From the repository root, run:
 
 ```sh
 git submodule update --init --recursive
-hugo server -D
+cp .env.example .env
+scripts/serve.sh -D
 ```
 
 The submodule command checks out the pinned theme. Run it after cloning or when the theme pin changes.
 
-Open [http://localhost:1313/](http://localhost:1313/). Hugo reloads the preview as you edit. Omit `-D` to hide drafts, and press Ctrl+C to stop the server.
+`scripts/serve.sh` reads `.env` and starts `hugo server`. Extra arguments go to Hugo: `-D` shows drafts. Hugo reloads the preview as you edit; press Ctrl+C to stop the server. If the port is taken, the server fails instead of picking another one.
 
-### Preview from another device
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `BLOG_PORT` | `18040` | Port of the dev server, which also carries live reload |
+| `BLOG_BIND` | `0.0.0.0` | Listen address |
+| `BLOG_HOSTNAME` | empty | HTTPS hostname of the reverse proxy in front of the server |
 
-Bind Hugo to all network interfaces. Replace `192.168.1.10` with your computer’s LAN IP address:
+With `BLOG_HOSTNAME` empty, open [http://localhost:18040/](http://localhost:18040/).
 
-```sh
-hugo server -D --bind 0.0.0.0 --baseURL http://192.168.1.10:1313/
-```
+### Preview through the HTTPS reverse proxy
 
-Open that URL on another device on the same network. With `-D`, anyone who can reach the server can see drafts.
+On `nix-server`, the preview is served at `https://blog.nix-server.home.rosing.dev`, with Caddy forwarding to `127.0.0.1:18040`. Set `BLOG_HOSTNAME=blog.nix-server.home.rosing.dev` in `.env`. Absolute links then use that hostname instead of `localhost`, and the live-reload websocket connects through the proxy on port 443.
+
+Anyone who can reach the server can see drafts when you pass `-D`.
+
+The production build in the GitHub Pages workflow doesn't use `.env` or this script. It sets its own base URL.

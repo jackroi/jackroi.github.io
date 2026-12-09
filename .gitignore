@@ -13,6 +13,9 @@ hugo.exe
 hugo.darwin
 hugo.linux
 
+# Machine-specific dev server settings (see .env.example)
+/.env
+
 # Temporary lock file while building
 /.hugo_build.lock
 
