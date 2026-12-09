@@ -28,7 +28,7 @@ With `BLOG_HOSTNAME` empty, open [http://localhost:18040/](http://localhost:1804
 
 ### Preview through the HTTPS reverse proxy
 
-On `nix-server`, the preview is served at `https://blog.nix-server.home.rosing.dev`, with Caddy forwarding to `127.0.0.1:18040`. Set `BLOG_HOSTNAME=blog.nix-server.home.rosing.dev` in `.env`. Absolute links then use that hostname instead of `localhost`, and the live-reload websocket connects through the proxy on port 443.
+To serve the preview behind an HTTPS reverse proxy, point the proxy at `127.0.0.1:<BLOG_PORT>` and set `BLOG_HOSTNAME` in `.env` to its hostname, such as `blog.example.home`. Absolute links then use that hostname instead of `localhost`, and the live-reload websocket connects through the proxy on port 443. Without a hostname, live reload uses the server's own port and needs no setup.
 
 Anyone who can reach the server can see drafts when you pass `-D`.
 
