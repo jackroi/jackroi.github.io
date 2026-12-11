@@ -36,34 +36,34 @@ Elevation gain is strongly correlated with distance, since longer races climb mo
 All the models predict the log of the time, which turns the multiplicative effects (a hilly course is a percentage slower, not a fixed number of minutes slower) into additive ones:
 
 - a **baseline** with the log of the distance only;
-- a linear model with **stepwise selection** (AIC) over 27 candidate terms, including polynomials and interactions with distance;
+- a linear model with **stepwise selection** (BIC) over 27 candidate terms, including polynomials and interactions with distance;
 - **ridge** and **lasso** regression, with the penalty chosen by cross-validation;
 - a **GAM** with smoothing splines on the continuous predictors;
 - two **mixed-effects models** with a random intercept for each race (more on these below).
 
 A quarter of the races, with 734,000 results, are held out as a test set, and all of them are used to measure the errors. The split, and the cross-validation folds, keep whole races together: runners of the same race share the course and the conditions, and splitting a race between training and test data would make the errors look better than they are.
 
-To keep the time and memory of the fits manageable, the models are trained on a random 20% of the other 2.2 million results, about 443,000 rows. With this many rows the coefficients are already estimated precisely: what limits the models is the number of races, about 14,000 in the training sample, not the number of runners.
+The models are trained on all the other 2.2 million results, from about 14,200 races.
 
 | Model | Test MAPE | Test RMSE |
 | --- | ---: | ---: |
 | Distance only | 23.5% | 3.70 h |
-| Stepwise | 17.8% | 4.10 h |
-| Ridge | 18.6% | 3.02 h |
-| Lasso | 17.8% | **2.77 h** |
-| GAM | **17.7%** | 3.08 h |
-| Mixed model, stepwise predictors | 17.8% | 2.80 h |
-| Mixed model, short formula | 18.4% | 3.13 h |
+| Stepwise | **17.8%** | 4.73 h |
+| Ridge | 18.6% | 3.03 h |
+| Lasso | 17.9% | **2.77 h** |
+| GAM | 17.9% | 2.93 h |
+| Mixed model, stepwise predictors | 18.0% | 2.80 h |
+| Mixed model, short formula | 18.6% | 3.13 h |
 
-Distance alone explains 86% of the variance of the log of the time and gets within 23.5% of the real time on average. Everything else together brings that to about 18%. The lasso, the GAM and the mixed model are the best, with very similar errors. The stepwise model has a good average error but the worst RMSE: its polynomial terms extrapolate badly on races unlike the training ones, and a few predictions are far off.
+Distance alone explains 86% of the variance of the log of the time and gets within 23.5% of the real time on average. Everything else together brings that to about 18%. The lasso is the best model overall, with the lowest RMSE, and the GAM and the mixed model are almost as good: the three are within about a tenth of a point of MAPE. The stepwise model has an even slightly lower average error but by far the worst RMSE: its polynomial terms extrapolate badly on races unlike the training ones, and a few predictions are far off.
 
 ## The race matters more than the model
 
-The remaining error is not random noise. Of the variance the predictors don't explain, **42% is shared by the runners of the same race**: the conditions on the day, the technicality of the course, the strength of the field, and errors in the data, none of which the dataset describes. An ordinary linear model treats every result as independent, and so it overstates its own precision. A mixed model with a random intercept per race accounts for this, and its standard errors are a median **3.4 times larger** than those of the linear model.
+The remaining error is not random noise. Of the variance the predictors don't explain, **44% is shared by the runners of the same race**: the conditions on the day, the technicality of the course, the strength of the field, and errors in the data, none of which the dataset describes. An ordinary linear model treats every result as independent, and so it overstates its own precision. A mixed model with a random intercept per race accounts for this, and its standard errors are a median **7.4 times larger** than those of the linear model. The race characteristics are the most affected: they are the same for every runner of a race, so their information comes from 14,000 races, not from 2.2 million results.
 
-The mixed model also estimates each race's effect: how much slower or faster its runners are than its characteristics predict. Nine races in ten are between 20% faster and 30% slower than predicted, but the tails are revealing.
+The mixed model also estimates each race's effect: how much slower or faster its runners are than its characteristics predict. Nine races in ten are between 20% faster and 35% slower than predicted, but the tails are revealing.
 
-{{< figure src="race-effects.png" alt="Histogram of race effects on a log scale, peaked at 1× and mostly between 0.75× and 1.5×. Labelled races in the tails: a 160 km hike with one finisher at about 0.25×, the elite men's race of the European off-road championships at about 0.5×, a 100 km walking challenge at about 2.4×, a half vertical kilometer at about 3×, and one loop of a backyard ultra at about 5×." caption="Race time compared with the prediction for the 13,886 races of the training sample, with some examples from the tails." >}}
+{{< figure src="race-effects.png" alt="Histogram of race effects on a log scale, peaked at 1× and mostly between 0.75× and 1.5×. Labelled races in the tails: a 160 km hike with one finisher at about 0.25×, the elite men's race of the European off-road championships at about 0.5×, a 100 km walking challenge at about 2.4×, a half vertical kilometer at about 3.4×, and one loop of a backyard ultra at about 8×." caption="Race time compared with the prediction for the 14,238 training races, with some examples from the tails." >}}
 
 The slowest races are mostly not classic trail races: backyard ultras (where the listed distance is a single loop, but runners keep going for many), vertical kilometers, walking challenges. Among the fastest are elite championships, where the effect comes from the field rather than the course, and some clearly wrong entries, such as a "160 km hike" with one finisher. So beyond prediction, the race effects are a good tool to find the data that doesn't belong.
 
@@ -71,7 +71,7 @@ The slowest races are mostly not classic trail races: backyard ultras (where the
 
 With the same race characteristics, the model also estimates how the time differs with the runner's gender and continent. Since these variables interact with distance, the gap changes with the length of the race.
 
-{{< figure src="runner-effects.png" alt="Dot plot of the percentage difference in finishing time compared with European men, at 20, 50 and 100 km. Women: about +16% at 20 km, +13% at 50 km and +10% at 100 km. Asia: +40%, +26%, +17%. Africa: +22%, +12%, +4%. South America: +10%, +7%, +4%. North America: +8%, +1%, −4%. Oceania: +4%, 0%, −3%. All the gaps narrow as the distance grows." caption="Difference in finishing time compared with European men, at three race distances, from the stepwise model." >}}
+{{< figure src="runner-effects.png" alt="Dot plot of the percentage difference in finishing time compared with European men, at 20, 50 and 100 km. Women: about +16% at 20 km, +13% at 50 km and +10% at 100 km. Asia: +40%, +26%, +17%. Africa: +22%, +12%, +5%. South America: +10%, +7%, +4%. North America: +8%, +1%, −3%. Oceania: +4%, 0%, −3%. All the gaps narrow as the distance grows." caption="Difference in finishing time compared with European men, at three race distances, from the stepwise model." >}}
 
 Women's times are about 16% longer than men's at 20 km and 10% longer at 100 km, and all the gaps narrow as the distance grows. These are associations, not measures of ability. The runners of each group are not a random sample: they choose which races to enter, and many run mostly in their own region, so the gaps say as much about who travels to which race as about how fast they are.
 
@@ -89,7 +89,7 @@ Distance alone explains 92% of the variance of the log of the winning time, agai
 | Stepwise | **14.1%** | **2.93 h** |
 | Lasso | 14.4% | 3.36 h |
 
-The winning time is easier to predict: the error drops to 14%, against about 18% for the average runner. The winner model is also simpler. Stepwise selection keeps 21 coefficients instead of 39, with no interactions with distance, and the lasso sets 29 of its 48 coefficients to zero. With one row per race there is less data to support a complex model, and less need for one: the strongest runner of each race varies much less than the whole field.
+The winning time is easier to predict: the error drops to 14%, against about 18% for the average runner. The winner model is also simpler. Stepwise selection keeps 21 coefficients instead of 40, with no interactions with distance, and the lasso sets 29 of its 48 coefficients to zero, against 28 for all the runners. With one row per race there is less data to support a complex model, and less need for one: the strongest runner of each race varies much less than the whole field.
 
 The main coefficients are close to the ones of the average runner, with a few clear associations. Winning times are about 0.4% longer for every degree of maximum temperature, so a race on a 30 °C day is about 4% slower than the same race at 20 °C. And they are about 0.5% longer for every year of age of the winner. As for the average runner, these are associations: an older winner, for example, may also mean a smaller or less competitive field.
 
