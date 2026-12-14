@@ -45,17 +45,17 @@ A quarter of the races, with 734,000 results, are held out as a test set, and al
 
 The models are trained on all the other 2.2 million results, from about 14,200 races.
 
-The main measure of error is relative: the MAPE, the average error as a percentage of the real time. Finishing times go from under an hour to several days, and the errors grow with the time, so errors in hours mostly measure the longest races. Squared errors such as the RMSE, a common default, make this worse: a handful of long ultras, some with wrong data or unusual formats, would dominate them. And the models predict the median time, which is what absolute errors reward, not squared ones. So the table shows the MAPE, the average error in hours (MAE), and the largest single error.
+The main measure of error is relative: the MAPE, the average error as a percentage of the real time. Finishing times go from under an hour to several days, and the errors grow with the time, so errors in hours mostly measure the longest races. Squared errors such as the RMSE, a common default, make this worse: a handful of long ultras, some with wrong data or unusual formats, would dominate them. And the models predict the median time, which is what absolute errors reward, not squared ones. So the table shows the MAPE, the average error in hours and minutes (MAE), and the largest single error in hours.
 
-| Model | Test MAPE | Test MAE | Largest error |
+| Model | Test MAPE | Test MAE (h:mm) | Largest error |
 | --- | ---: | ---: | ---: |
-| Distance only | 23.5% | 2.05 h | 100 h |
-| Stepwise | **17.8%** | **1.57 h** | 836 h |
-| Ridge | 18.6% | 1.62 h | 152 h |
-| Lasso | 17.9% | **1.57 h** | 88 h |
-| GAM | 17.9% | 1.58 h | 106 h |
-| Mixed model, stepwise predictors | 18.0% | 1.59 h | **76 h** |
-| Mixed model, short formula | 18.6% | 1.66 h | 82 h |
+| Distance only | 23.5% | 2:03 | 100 h |
+| Stepwise | **17.8%** | **1:34** | 836 h |
+| Ridge | 18.6% | 1:37 | 152 h |
+| Lasso | 17.9% | **1:34** | 88 h |
+| GAM | 17.9% | 1:35 | 106 h |
+| Mixed model, stepwise predictors | 18.0% | 1:35 | **76 h** |
+| Mixed model, short formula | 18.6% | 1:40 | 82 h |
 
 Distance alone explains 86% of the variance of the log of the time and gets within 23.5% of the real time on average. Everything else together brings that to about 18%. The four best models are within a quarter of a point of MAPE. The stepwise model has the lowest, but its polynomial terms extrapolate badly on races unlike the training ones: for a 638 km race it predicts more than 1,000 hours, against a real time of 179. The lasso is the best model overall: as accurate on average, without the extreme misses.
 
@@ -85,11 +85,11 @@ The second half of the analysis models the time of the winner of each race. It i
 
 Distance alone explains 92% of the variance of the log of the winning time, against 86% for all the runners, and the stepwise model reaches 96% on the training data. The two distance-only fits also show how far ahead the winners are: about 39% faster than the typical runner at 10 km, and about 33% faster at 100 km. The winning time grows slightly faster with distance than the typical time, so the gap narrows in longer races.
 
-| Model | Test MAPE | Test MAE |
+| Model | Test MAPE | Test MAE (h:mm) |
 | --- | ---: | ---: |
-| Distance only | 18.0% | 1.46 h |
-| Stepwise | **13.3%** | **1.11 h** |
-| Lasso | 13.5% | 1.13 h |
+| Distance only | 18.0% | 1:28 |
+| Stepwise | **13.3%** | **1:06** |
+| Lasso | 13.5% | 1:08 |
 
 The winning time is easier to predict: the error drops to about 13%, against about 18% for the average runner. The winner model is also simpler. Stepwise selection keeps 27 coefficients instead of 40, with only the interaction between distance and continent, and the lasso sets 30 of its 48 coefficients to zero, against 28 for all the runners. With one row per race there is less data to support a complex model, and less need for one: the strongest runner of each race varies much less than the whole field.
 
@@ -99,13 +99,13 @@ The main coefficients are close to the ones of the average runner, with a few cl
 
 Comparing the two errors takes some care. The test sets have the same races, but the winners have one row per race, while the average runner has one row per finisher, and short races have many more finishers. So long races weigh more for the winners: races over 100 km are 16% of the winner test set, and 9% of the runner one.
 
-| Test set (lasso) | MAPE | RMSE |
+| Test set (lasso) | MAPE | RMSE (h:mm) |
 | --- | ---: | ---: |
-| Average runner, every result | 17.9% | 2.77 h |
-| Average runner, each race once | 18.4% | 3.47 h |
-| Winners | 13.5% | 2.93 h |
+| Average runner, every result | 17.9% | 2:46 |
+| Average runner, each race once | 18.4% | 3:28 |
+| Winners | 13.5% | 2:56 |
 
-On the relative error the winners are clearly easier to predict, however the races are weighted. The RMSE in hours says the opposite, 2.93 hours for the winners against 2.77 for the average runner, but that only reflects the mix of races: weighted the same way, the average runner's RMSE is 3.47 hours. Errors in hours grow with the length of the race, and squaring them lets a few ultras dominate. On the winner test set, the races over 100 km make up 86% of the squared error, and the worst 1% of the predictions alone 68%.
+On the relative error the winners are clearly easier to predict, however the races are weighted. The RMSE in hours says the opposite, 2 h 56 min for the winners against 2 h 46 min for the average runner, but that only reflects the mix of races: weighted the same way, the average runner's RMSE is 3 h 28 min. Errors in hours grow with the length of the race, and squaring them lets a few ultras dominate. On the winner test set, the races over 100 km make up 86% of the squared error, and the worst 1% of the predictions alone 68%.
 
 The biggest misses are all on races of about 300 km or more. There are only 75 of them among the 14,000 training races, so the model extrapolates. One isn't even a non-stop race: the Annapurna Mandala Trail, 293 km won in 27 hours, is run in 10 stages, and the dataset has no way to tell stage races apart.
 
